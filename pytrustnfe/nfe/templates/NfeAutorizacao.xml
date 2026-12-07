@@ -615,14 +615,15 @@
                         </IPINT>
                           {% endif %}
                     </IPI>
-                    {% if imposto.II is defined %}
+                    {% endif %}
+                    {# O II não depende da presença do grupo IPI. #}
+                    {% if NFe.infNFe.ide.mod != '65' and imposto.II is defined %}
                     <II>
                         <vBC>{{ imposto.II.vBC }}</vBC>
                         <vDespAdu>{{ imposto.II.vDespAdu }}</vDespAdu>
                         <vII>{{ imposto.II.vII }}</vII>
                         <vIOF>{{ imposto.II.vIOF }}</vIOF>
                     </II>
-                    {% endif %}
                     {% endif %}
                     {% if imposto.ISSQN is defined %}
                     <ISSQN>
